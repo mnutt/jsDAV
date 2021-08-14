@@ -8,7 +8,7 @@
 "use strict";
 
 var jsDAV = require("./../lib/jsdav");
-var jsDAV_ServerPlugin = require("jsdav/lib/DAV/plugin").jsDAV_ServerPlugin;
+var jsDAV_ServerPlugin = require("../lib/DAV/plugin");
 var util = require("util");
 var events = require("events");
 var http = require("http");
@@ -98,7 +98,8 @@ console.log("afterWriteContent event for " + options.mode);
             e.next();
         });
     }
-    util.inherits(plugin, jsDAV_ServerPlugin);
+  Object.setPrototypeOf(plugin.prototype, jsDAV_ServerPlugin);
+    //util.inherits(plugin, jsDAV_ServerPlugin);
 
     self.getPlugin = function() {
 console.log("PLUGIN INSTANCE FOR " + options.mode);

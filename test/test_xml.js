@@ -9,6 +9,8 @@
 
 var Util   = require("./../lib/shared/util"),
     Assert = require("assert"),
+    Xml    = require("../lib/shared/xml"),
+    SaxParser = require("node-xml").SaxParser,
     K      = function() {},
 
     onStartDocument = K,
@@ -22,7 +24,7 @@ var Util   = require("./../lib/shared/util"),
     onError = K;
 
 function setUp() {
-    return new Xml.SaxParser(function(cb) {
+    return new SaxParser(function(cb) {
         cb.onStartDocument(function() {
             onStartDocument();
         });

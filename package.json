@@ -8,7 +8,7 @@
     "author": "Mike de Boer <info@mikedeboer.nl>",
     "scripts": {
         "test": "node test/test_server.js",
-        "mocha": "find ./test/ -name '*.js' | xargs mocha"
+        "mocha": "find ./test/postgres -name '*.js' | xargs mocha"
     },
     "main": "lib/jsdav",
     "repository" : {
@@ -17,7 +17,7 @@
     },
     "dependencies": {
         "asyncjs": "https://github.com/mnutt/async.js.git#ad52b32",
-        "formidable": "1.2.1",
+        "busboy": "0.3.1",
         "xmldom": "0.1.21",
         "xpath": "0.0.27",
         "moment": "2.24.0"
@@ -34,7 +34,8 @@
     "devDependencies": {
         "chai": "latest",
         "mocha": "",
-        "assert": ""
+        "assert": "",
+        "node-xml": "1.0.2"
     },
     "licenses": [{
         "type": "The MIT License",

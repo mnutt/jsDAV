@@ -9,9 +9,10 @@
 
 var fs  = require("fs");
 
+if (false) {
 var s = fs.statvfsSync("/");
 console.log("statvfsSync Free: " + formatSize(s.bfree * s.bsize) + " " + JSON.stringify(s));
-var fd = fs.openSync(__filename, "r", 0666);
+var fd = fs.openSync(__filename, "r", 0o666);
 s = fs.fstatvfsSync(fd);
 console.log("fstatvfsSync Free: " + formatSize(s.bfree * s.bsize) + " " + JSON.stringify(s));
 
@@ -39,4 +40,5 @@ function formatSize(n) {
         index++;
     }
     return n + suffixes[index];
+}
 }
