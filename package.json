@@ -16,7 +16,7 @@
         "url" : "http://github.com/mikedeboer/jsDAV.git"
     },
     "dependencies": {
-        "asyncjs": "https://github.com/mnutt/async.js.git#ad52b32",
+        "asyncjs": "https://github.com/mnutt/async.js.git#ad52b322176a88ef55c76052a9b3a8aa8bd6e083",
         "busboy": "0.3.1",
         "xmldom": "0.1.21",
         "xpath": "0.0.27",
@@ -29,7 +29,7 @@
         "redis": "2.4.2",
         "mongodb": "2.1.4",
         "pg": "4.4.3",
-        "gnu-tools": "https://github.com/paroga/node-gnu-tools.git#5a4e8b88"
+        "gnu-tools": "https://github.com/paroga/node-gnu-tools.git#5a4e8b888ea6f56041196778d754b3ff2c0bb579"
     },
     "devDependencies": {
         "chai": "latest",
