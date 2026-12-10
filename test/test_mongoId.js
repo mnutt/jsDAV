@@ -1,18 +1,15 @@
-var mongo = require('mongodb'),
-	server = new mongo.Server('localhost', 27017, {auto_reconnect : true}),
-	db = new mongo.Db('testjs', server, {safe:true}),
-    BSON = mongo.BSONPure;
+const { MongoClient, ObjectId } = require("mongodb");
 
-db.open(function() {
- 
-    db.collection("notes").update(
-        {_id: "5128addc99f186968ef971af"},
-        {$set: {content: "testje5"}}, function(err) {
-    })
-       
-    db.collection("notes").findOne({_id: new BSON.ObjectID("5128addc99f186968ef971af")}, function(err, doc) {
-        console.log(doc);
-    })
-      
-      
-})
+async function main() {
+    const client = await MongoClient.connect("mongodb://localhost:27017/testjs");
+    try {
+        const notes = client.db().collection("notes");
+        const id = new ObjectId("5128addc99f186968ef971af");
+        await notes.updateOne({ _id: id }, { $set: { content: "testje5" } });
+        console.log(await notes.findOne({ _id: id }));
+    } finally {
+        await client.close();
+    }
+}
+
+main().catch(function(err) { console.error(err); process.exitCode = 1; });

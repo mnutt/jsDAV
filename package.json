@@ -26,8 +26,8 @@
         "jsftp": "0.5.4",
         "node-sftp": "0.1.1",
         "dbox": "0.6.4",
-        "redis": "2.4.2",
-        "mongodb": "2.1.4",
+        "redis": "3.1.2",
+        "mongodb": "7.10.0",
         "pg": "8.23.1",
         "gnu-tools": "https://github.com/paroga/node-gnu-tools.git#5a4e8b888ea6f56041196778d754b3ff2c0bb579"
     },
