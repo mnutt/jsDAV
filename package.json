@@ -25,7 +25,7 @@
     "optionalDependencies": {
         "jsftp": "0.5.4",
         "node-sftp": "0.1.1",
-        "dbox": "0.6.4",
+        "dropbox": "10.66.0",
         "redis": "3.1.2",
         "mongodb": "7.10.0",
         "pg": "8.23.1",

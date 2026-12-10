@@ -111,13 +111,6 @@ check-error@^1.0.3:
   dependencies:
     get-func-name "^2.0.2"
 
-dbox@0.6.4:
-  version "0.6.4"
-  resolved "https://registry.yarnpkg.com/dbox/-/dbox-0.6.4.tgz#556c4cfd002f30d492893284186bc9711b5a92ad"
-  integrity sha1-VWxM/QAvMNSSiTKEGGvJcRtakq0=
-  dependencies:
-    request "2.9.153"
-
 deep-eql@^4.1.3:
   version "4.1.4"
   resolved "https://registry.npmjs.org/deep-eql/-/deep-eql-4.1.4.tgz#d0d3912865911bb8fac5afb4e3acfa6a28dc72b7"
@@ -154,6 +147,11 @@ denque@^1.5.0:
   version "1.5.1"
   resolved "https://registry.npmjs.org/denque/-/denque-1.5.1.tgz#07f670e29c9a78f8faecb2566a1e2c11929c5cbf"
   integrity sha512-XwE+iZ4D6ZUB7mfYRMb5wByE8L74HCn30FBN7sWnXksWc1LO1bPDl67pBR9o/kC4z/xSNAwkMYcGgqDV3BE3Hw==
+
+dropbox@10.66.0:
+  version "10.66.0"
+  resolved "https://registry.npmjs.org/dropbox/-/dropbox-10.66.0.tgz#f03a79e79f4fcc1b7cdb230fb8286f196d5a101e"
+  integrity sha512-YogAqKOG0uLuo1yEPLKgSWY7t/0wAHSitdzbd3CUrOkVu+O6myGEu4vpQV+rLoojj4ANk4ykQj5jFgyIpPNcBg==
 
 dunder-proto@^1.0.1:
   version "1.0.1"
@@ -492,11 +490,6 @@ redis@3.1.2:
     redis-commands "^1.7.0"
     redis-errors "^1.2.0"
     redis-parser "^3.0.0"
-
-request@2.9.153:
-  version "2.9.153"
-  resolved "https://registry.yarnpkg.com/request/-/request-2.9.153.tgz#a93c4f7a02d733b56882a166c1e68a9688e75742"
-  integrity sha1-qTxPegLXM7VogqFmweaKlojnV0I=
 
 set-function-length@^1.2.2:
   version "1.2.2"
