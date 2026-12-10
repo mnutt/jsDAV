@@ -7,6 +7,8 @@
  */
 "use strict";
 
+const { describe, it, before, after } = require("node:test");
+
 var jsDBDAV_Backend_Postgres = require("../../lib/shared/backends/postgres.js");
 var jsACLDAV_Backend_Postgres = require("../../lib/DAVACL/backends/postgres.js");
 var db = require("./db.js");
@@ -15,7 +17,7 @@ var expect = require("chai").expect;
 var client;
 
 describe("davacl", function () {
-    before(function(done) {
+    before(function(context, done) {
         db.init(function (err) {
             if (err) {
                 done(err);
@@ -36,7 +38,7 @@ describe("davacl", function () {
         });
     });
 
-    it("getPrincipalsByPrefix# should return an empty principal array if the prefix does not match", function(done) {
+    it("getPrincipalsByPrefix# should return an empty principal array if the prefix does not match", function(context, done) {
         aclInstance.getPrincipalsByPrefix("notexist/", function(err, users) {
             if (err) {
                 return done(err);
@@ -47,7 +49,7 @@ describe("davacl", function () {
         });
     });
 
-    it("getPrincipalsByPrefix# should return a principal array if the prefix matches", function(done){
+    it("getPrincipalsByPrefix# should return a principal array if the prefix matches", function(context, done){
         aclInstance.getPrincipalsByPrefix("principals/", function(err, users) {
             if (err) {
                 return done(err);
@@ -59,7 +61,7 @@ describe("davacl", function () {
         });
     });
 
-    it("getPrincipalsByPath# should be undefined if the path does not match", function(done) {
+    it("getPrincipalsByPath# should be undefined if the path does not match", function(context, done) {
         aclInstance.getPrincipalByPath("principals/daniel1", function(err, users) {
             if (err) {
                 return done(err);
@@ -69,7 +71,7 @@ describe("davacl", function () {
         });
     });
 
-    it("getPrincipalsByPath# should return a principal array if the path matches", function(done){
+    it("getPrincipalsByPath# should return a principal array if the path matches", function(context, done){
         aclInstance.getPrincipalByPath("principals/daniel", function(err, users) {
             if (err) {
                 return done(err);
@@ -79,7 +81,7 @@ describe("davacl", function () {
         });
     });
 
-    it("updatePrincipal# should update correctly", function(done) {
+    it("updatePrincipal# should update correctly", function(context, done) {
         aclInstance.updatePrincipal("principals/daniel", {"{DAV:}displayname": "Daniel (MOD)", "{http://ajax.org/2005/aml}vcard-url": "/newurl"}, function(err, result) {
             client.query("SELECT * FROM principals WHERE uri=$1", ["principals/daniel"], function(err, result) {
                 if (err) {  
@@ -103,9 +105,9 @@ describe("davacl", function () {
         });
     });
 
-    it("searchPrincipal#");
+    it.todo("searchPrincipal#");
 
-    it("getGroupMemberSet# should return the right uri's", function(done) {
+    it("getGroupMemberSet# should return the right uri's", function(context, done) {
         aclInstance.getGroupMemberSet("groups/grp.daniel", function(err, members) {
             if (err) {
                 return done(err);
@@ -116,7 +118,7 @@ describe("davacl", function () {
         });
     });
 
-    it("getGroupMemberShip# should return an array with group uri's", function(done) {
+    it("getGroupMemberShip# should return an array with group uri's", function(context, done) {
         aclInstance.getGroupMemberShip("principals/me.daniel", function (err, groups) {
             if (err) {
                 return done(err);
@@ -127,7 +129,7 @@ describe("davacl", function () {
         });
     });
 
-    it("setGroupMemberSet# should be able to subscribe groups", function(done) {
+    it("setGroupMemberSet# should be able to subscribe groups", function(context, done) {
         aclInstance.setGroupMemberSet("groups/grp.daniel", ["principals/me.daniel"], function(err) {
             if (err) {
                 return done(err);
@@ -136,13 +138,14 @@ describe("davacl", function () {
                 if (err) {
                     return done(err);
                 }
-                expect(result.rows[0].cnt).to.be.eq(1);
+                expect(result.rows[0].cnt).to.be.eq("1");
                 done();
             });
         });
     });
 
-    after(function(done) {
+    after(function(context, done) {
+        if (!client) return done();
         client.end();
         db.cleanup(done);
     });

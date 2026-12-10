@@ -4,11 +4,11 @@
     "version": "0.3.4",
     "license": "MIT",
     "homepage" : "http://github.com/mikedeboer/jsDAV",
-    "engines": {"node": ">= 0.6.0"},
+    "engines": {"node": ">=22.12.0"},
     "author": "Mike de Boer <info@mikedeboer.nl>",
     "scripts": {
         "test": "node test/test_server.js",
-        "mocha": "find ./test/postgres -name '*.js' | xargs mocha"
+        "mocha": "node --test --test-concurrency=1 --test-timeout=10000 test/postgres/*.js"
     },
     "main": "lib/jsdav",
     "repository" : {
@@ -28,13 +28,12 @@
         "dbox": "0.6.4",
         "redis": "2.4.2",
         "mongodb": "2.1.4",
-        "pg": "4.4.3",
+        "pg": "8.23.1",
         "gnu-tools": "https://github.com/paroga/node-gnu-tools.git#5a4e8b888ea6f56041196778d754b3ff2c0bb579"
     },
     "devDependencies": {
-        "chai": "latest",
-        "mocha": "",
-        "assert": "",
+        "chai": "4.5.0",
+        "assert": "2.1.0",
         "node-xml": "1.0.2"
     },
     "licenses": [{

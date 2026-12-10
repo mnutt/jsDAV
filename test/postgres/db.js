@@ -13,10 +13,17 @@ var c = {
     database: "jsdav_test"
 };
 
+function connect(config, callback) {
+    var client = new pg.Client(config);
+    client.connect(function(err) {
+        callback(err, client, function() { client.end(); });
+    });
+}
+
 module.exports = {
     c: c, 
     init: function (callback) {
-        pg.connect("postgres://localhost", function (err, client, done) {
+        connect("postgres://localhost", function (err, client, done) {
             if (err) {
                 callback(err);
             }
@@ -29,7 +36,7 @@ module.exports = {
                         callback(err);
                     }
                     else {
-                        pg.connect(c, function(err, client, done) {
+                        connect(c, function(err, client, done) {
                             if (err) {
                                 callback(err);
                             }
@@ -103,7 +110,7 @@ module.exports = {
     }, 
 
     cleanup: function(callback) {
-        pg.connect("postgres://localhost", function (err, client, done) {
+        connect("postgres://localhost", function (err, client, done) {
             if (err) {
                 callback(err);
             }

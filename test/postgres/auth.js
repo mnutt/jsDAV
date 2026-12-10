@@ -6,6 +6,8 @@
  */
 "use strict";
 
+const { describe, it, before, after } = require("node:test");
+
 var jsDBDAV_Backend_Postgres = require("../../lib/shared/backends/postgres.js");
 var jsAuthDAV_Backend_Postgres = require("../../lib/DAV/plugins/auth/postgres.js");
 var db = require("./db.js");
@@ -14,7 +16,7 @@ var expect = require("chai").expect;
 var client;
 
 describe("auth", function () {
-    before(function (done) {
+    before(function (context, done) {
         db.init(function (err) {
             if (err) {
                 return done(err);
@@ -34,7 +36,7 @@ describe("auth", function () {
         });
     });
 
-    it("should get the correct hash for an existing user", function (done) {
+    it("should get the correct hash for an existing user", function (context, done) {
         authInstance.getDigestHash("", "daniel", function (err, hash) {
             if (err) {
                 return done(err);
@@ -45,7 +47,7 @@ describe("auth", function () {
         });
     });
 
-    it("should return undefined for a non existing user", function (done) {
+    it("should return undefined for a non existing user", function (context, done) {
         authInstance.getDigestHash("", "armin", function (err, hash) {
             if (err){
                 return done(err);
@@ -56,7 +58,8 @@ describe("auth", function () {
         });
     });
 
-    after(function (done) {
+    after(function (context, done) {
+        if (!client) return done();
         client.end();
         db.cleanup(done);
     });

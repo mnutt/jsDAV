@@ -1,3 +1,4 @@
+const { describe, it, before } = require("node:test");
 var assert = require('assert'),
     fs = require('fs'),
     path = require('path'),

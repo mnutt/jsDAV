@@ -6,6 +6,8 @@
  */
 "use strict";
 
+const { describe, it, before, after } = require("node:test");
+
 var jsDBDAV_Backend_Postgres = require("../../lib/shared/backends/postgres.js");
 var expect = require("chai").expect;
 var client;
@@ -13,7 +15,7 @@ var db = require("./db.js");
 
 describe("connection", function () {
 
-    before(function (done) {
+    before(function (context, done) {
         db.init(done);
     });
 
@@ -32,7 +34,7 @@ describe("connection", function () {
             .to.be.eq("postgres://pg.local.host:5000/jsdav");
     });
 
-    it("should establish a connection to a database", function (done) {
+    it("should establish a connection to a database", function (context, done) {
         jsDBDAV_Backend_Postgres.getConnection({}, function (err, cl) {
             client = cl;
             if (err) {
@@ -51,7 +53,8 @@ describe("connection", function () {
         });
     });
 
-    after(function (done) {
+    after(function (context, done) {
+        if (!client) return done();
         client.end();
         db.cleanup(done);
     });

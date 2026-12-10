@@ -6,6 +6,8 @@
  */
 "use strict";
 
+const { describe, it, before, after } = require("node:test");
+
 var jsDBDAV_Backend_Postgres = require("../../lib/shared/backends/postgres.js");
 var jsCardDAV_Backend_Postgres = require("../../lib/CardDAV/backends/postgres.js");
 var db = require("./db.js");
@@ -15,7 +17,7 @@ var client;
 var async = require("asyncjs");
 
 describe("carddav", function () {
-    before(function (done) {
+    before(function (context, done) {
         db.init(function (err) {
             if (err) {
                 return done(err);
@@ -34,7 +36,7 @@ describe("carddav", function () {
         });
     });
 
-    it("getAddressBooksForUser#", function (done) {
+    it("getAddressBooksForUser#", function (context, done) {
         connectionInstance.getAddressBooksForUser("principals/me.daniel", function (err, list) {
             if (err) {
                 return done(err);
@@ -54,7 +56,7 @@ describe("carddav", function () {
         });
     });
 
-    it("updateAddressBook# should fail when setting unallowed properties", function (done) {
+    it("updateAddressBook# should fail when setting unallowed properties", function (context, done) {
         connectionInstance.updateAddressBook("1", {"{DAV:}abc": "addressbook (DISP)"}, function (err, success) {
             if (err) {
                 return done(err);
@@ -65,7 +67,7 @@ describe("carddav", function () {
         });
     });
 
-    it("updateAddressBook# should update the database", function (done) {
+    it("updateAddressBook# should update the database", function (context, done) {
         connectionInstance.updateAddressBook("1", {"{DAV:}displayname": "addressbook (DISP)"}, function (err, success) {
             if (err) {
                 return done(err);
@@ -86,7 +88,7 @@ describe("carddav", function () {
         });
     });
 
-    it("createAddressBook# should be able to create an addressbook", function (done) {
+    it("createAddressBook# should be able to create an addressbook", function (context, done) {
         connectionInstance.createAddressBook("principals/daniel", "daniel", {}, function (err, result) {
             if (err) {
                 return done(err);
@@ -118,7 +120,7 @@ describe("carddav", function () {
         });
     });
 
-    it("deleteAddressBook# should be able to delete an addressbook", function (done) {
+    it("deleteAddressBook# should be able to delete an addressbook", function (context, done) {
         connectionInstance.deleteAddressBook(2, function (err, success) {
             if (err) {
                 return done(err);
@@ -137,7 +139,7 @@ describe("carddav", function () {
         });
     });
 
-    it("getCards# should be able to successfully retrieve cards from database", function (done) {
+    it("getCards# should be able to successfully retrieve cards from database", function (context, done) {
         connectionInstance.getCards(1, function (err, cards) {
             if (err) {
                 return done(err);
@@ -154,7 +156,7 @@ describe("carddav", function () {
         });
     });
 
-    it("getCard# should be able to successfully retrieve a single card from database", function (done) {
+    it("getCard# should be able to successfully retrieve a single card from database", function (context, done) {
         connectionInstance.getCard(1, "card02.vcf", function (err, card) {
             if (err) {
                 return done(err);
@@ -167,7 +169,7 @@ describe("carddav", function () {
         });
     });
 
-    it("createCard# should be able to create a card", function (done) {
+    it("createCard# should be able to create a card", function (context, done) {
         connectionInstance.createCard(1, "newcard.vcf", "BEGIN:VCARD\\nVERSION:4\\nEND:VCARD", function (err, etag) {
             if (err) {
                 return done(err);
@@ -185,14 +187,14 @@ describe("carddav", function () {
                 expect(result.rows[0]).to.have.property("addressbookid", 1);
                 expect(result.rows[0]).to.have.property("carddata", "BEGIN:VCARD\\nVERSION:4\\nEND:VCARD");
                 expect(result.rows[0]).to.have.property("lastmodified");
-                expect(result.rows[0].lastmodified).to.be.closeTo(new Date(), 200);
+                expect(result.rows[0].lastmodified.getTime()).to.be.closeTo(Date.now(), 200);
 
                 done();
             });
         });
     });
 
-    it("updateCard# should be able to update a card", function (done) {
+    it("updateCard# should be able to update a card", function (context, done) {
         connectionInstance.updateCard(1, "card02.vcf", "newdata", function (err, etag) {
             if (err) {
                 return done(err);
@@ -210,14 +212,14 @@ describe("carddav", function () {
                 expect(result.rows[0]).to.have.property("addressbookid", 1);
                 expect(result.rows[0]).to.have.property("carddata", "newdata");
                 expect(result.rows[0]).to.have.property("lastmodified");
-                expect(result.rows[0].lastmodified).to.be.closeTo(new Date(), 200);
+                expect(result.rows[0].lastmodified.getTime()).to.be.closeTo(Date.now(), 200);
 
                 done();
             });
         });
     });
 
-    it("deleteCard# shoudl be able to delete a card", function (done) {
+    it("deleteCard# shoudl be able to delete a card", function (context, done) {
         connectionInstance.deleteCard(1, "card01.vcf", function (err, success) {
             if (err) {
                 return done(err);
@@ -237,7 +239,8 @@ describe("carddav", function () {
         });
     });
 
-    after(function (done) {
+    after(function (context, done) {
+        if (!client) return done();
         client.end();
         db.cleanup(done);
     });
