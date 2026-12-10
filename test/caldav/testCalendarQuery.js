@@ -2,7 +2,7 @@ const { describe, it, before } = require("node:test");
 var assert = require('assert'),
     fs = require('fs'),
     path = require('path'),
-    xmldom = require('xmldom'),
+    xmldom = require('@xmldom/xmldom'),
     parser = new xmldom.DOMParser(),
     events = [],
     queries = {},
@@ -23,7 +23,7 @@ describe("Calendar queries", function(){
 
         list.forEach(function(q){
             queries[path.basename(q, '.xml')] =
-                parser.parseFromString(fs.readFileSync(path.join(queryRoot, q), 'utf-8'));
+                parser.parseFromString(fs.readFileSync(path.join(queryRoot, q), 'utf-8'), 'text/xml');
         });
 
         list = fs.readdirSync(eventsRoot);

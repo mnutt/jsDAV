@@ -17,10 +17,10 @@
     },
     "dependencies": {
         "asyncjs": "https://github.com/mnutt/async.js.git#ad52b322176a88ef55c76052a9b3a8aa8bd6e083",
-        "busboy": "0.3.1",
-        "xmldom": "0.1.21",
-        "xpath": "0.0.27",
-        "moment": "2.24.0"
+        "busboy": "1.6.0",
+        "@xmldom/xmldom": "0.9.12",
+        "xpath": "0.0.36",
+        "moment": "2.31.0"
     },
     "optionalDependencies": {
         "jsftp": "0.5.4",
