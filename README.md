@@ -55,3 +55,12 @@ ask a question in the [mailing list](https://groups.google.com/d/forum/jsdav)!
 
 
 Amsterdam, 2010. Mike de Boer.
+
+### Custom filesystem backends
+
+A filesystem tree subclass can set `fileType` and `directoryType` to its own
+jsDAV node types. Direct lookup, child lookup, and directory listings use those
+types and propagate the tree and storage root. To omit extra names from listings,
+override `listEntry(name)` and combine the parent result with your filter.
+Listing filters affect visibility in listings only. The filesystem backend
+separately enforces containment and excludes private upload staging paths.
